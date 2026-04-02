@@ -3,13 +3,13 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import StrategyCallButton from "@/components/StrategyCallButton";
+
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eliftechnologies.co.za"),
+  metadataBase: new URL("https://elifdigital.co.za"),
   title: {
-    default: "Elif Technologies | Web & Directory Solutions",
-    template: "%s | Elif Technologies",
+    default: "Elif Digital | Web Development Digital",
+    template: "%s | Elif Digital",
   },
   description:
     "Websites, business directories, and online visibility solutions for growing businesses in South Africa.",
@@ -21,33 +21,36 @@ export const metadata: Metadata = {
     "SEO setup services",
     "small business websites",
     "directory listings South Africa",
+    "e-commerce web design",
+    "e-commerce web development",
+    "drop shipping website developer South Africa",
   ],
 
-  authors: [{ name: "Elif Technologies" }],
-  creator: "Elif Technologies",
-  publisher: "Elif Technologies",
+  authors: [{ name: "Elif Digital" }],
+  creator: "Elif Digital",
+  publisher: "Elif Digital",
 
   openGraph: {
     type: "website",
     locale: "en_ZA",
-    url: "https://eliftechnologies.co.za",
-    title: "Elif Technologies | Web & Directory Solutions",
+    url: "https://elifdigital.co.za",
+    title: "Elif Digital | Web & Directory Solutions",
     description:
       "Professional websites and directory visibility solutions to help businesses grow online.",
-    siteName: "Elif Technologies",
+    siteName: "Elif Digital",
      images: [
     {
       url: "/og-image.jpg",
       width: 1200,
       height: 630,
-      alt: "Elif Technologies",
+      alt: "Elif Digital",
     },
   ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Elif Technologies | Web & Directory Solutions",
+    title: "Elif Digital | Web & Directory Solutions",
     description:
       "Professional websites and directory visibility solutions for growing businesses.",
   },
@@ -69,7 +72,6 @@ export default function RootLayout({ children }: Props) {
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
-        <StrategyCallButton />
       </body>
     </html>
   );

@@ -9,7 +9,7 @@ export default function About() {
   </h1>
 
       <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-        Elif Technologies is a digital infrastructure partner for modern businesses.
+        Elif Digital is a digital infrastructure partner for modern businesses.
         We design, build, and manage scalable online systems that help companies
         establish authority, generate leads, and operate efficiently.
       </p>
