@@ -26,8 +26,10 @@ export default function Contact() {
   };
 
   return (
-    <section className="max-w-xl mx-auto py-20">
-
+    <section
+  id="contact"
+  className="min-h-screen flex flex-col justify-center max-w-4xl mx-auto py-24 px-6 text-center scroll-mt-24"
+  >
       <h1 className="text-4xl font-bold mb-8">Contact Us</h1>
 
       <form

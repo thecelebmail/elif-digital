@@ -1,9 +1,12 @@
 export default function About() {
   return (
-    <section className="max-w-4xl mx-auto py-24 px-6 text-center">
-      <h1 className="text-5xl font-bold mb-8 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-        About Elif Technologies
-      </h1>
+  <section
+  id="about"
+  className="min-h-screen flex flex-col justify-center max-w-4xl mx-auto py-24 px-6 text-center scroll-mt-24"
+>
+  <h1 className="text-5xl font-bold mb-8 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+    About Elif Digital
+  </h1>
 
       <p className="text-gray-300 mb-6 text-lg leading-relaxed">
         Elif Technologies is a digital infrastructure partner for modern businesses.
