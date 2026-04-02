@@ -1,4 +1,4 @@
-import CTA from "../CTA";
+//import CTA from "../CTA";
 
 export default function Hero() {
   return (
@@ -13,8 +13,6 @@ export default function Hero() {
       <p className="text-xl text-gray-300 mb-8">
         We build your website, manage everything, and help customers find you online.
       </p>
-
-      <CTA />
     </section>
   );
 }
