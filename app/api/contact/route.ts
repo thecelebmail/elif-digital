@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   try {
     const data = await resend.emails.send({
       from: "Elif Digital<info@elifdigital.co.za>",
-      to: ["bheki.daweti@gmail.com"],
+      to: ["sawinefarms@gmail.com"],
       subject: `New Website Inquiry from ${name}`,
       html: `
         <h2>New Contact Form Submission</h2>

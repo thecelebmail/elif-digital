@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   metadataBase: new URL("https://elifdigital.co.za"),
   title: {
-    default: "Elif Digital | Web Development Digital",
+    default: "Elif Digital | Web Development Solutions",
     template: "%s | Elif Digital",
   },
   description:
