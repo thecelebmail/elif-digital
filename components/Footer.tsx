@@ -1,4 +1,5 @@
 import { Globe, Mail, Phone, ShieldCheck } from "lucide-react";
+import FAQ from "./FAQ";
 
 export default function Footer() {
   return (
@@ -40,6 +41,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+      <FAQ />
 
       <div className="text-center py-6 border-t border-white/10 text-xs text-gray-500">
         © {new Date().getFullYear()} Elif Technologies (Pty) Ltd. All rights reserved.

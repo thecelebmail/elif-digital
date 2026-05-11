@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Elif Digital",
   },
   description:
-    "Website Design, business directories, and online visibility solutions for growing businesses in South Africa.",
+    "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
 
   keywords: [
     "web development South Africa",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     url: "https://elifdigital.co.za",
     title: "Elif Digital | Web & Directory Solutions",
     description:
-      "Professional websites and directory visibility solutions to help businesses grow online.",
+      "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
     siteName: "Elif Digital",
      images: [
     {
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elif Digital | Web Design & Directory Solutions",
     description:
-      "Professional websites and directory visibility solutions for growing businesses.",
+      "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
   },
 
   robots: {

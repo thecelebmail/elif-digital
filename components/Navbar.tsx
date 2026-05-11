@@ -2,13 +2,37 @@
 
 import Image from 'next/image'
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "Services", href: "#services" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+const locationItems = [
+  {
+    name: "Cape Town",
+    href: "/web-design/cape-town",
+  },
+  {
+    name: "Johannesburg",
+    href: "/web-design/johannesburg",
+  },
+  {
+    name: "Durban",
+    href: "/web-design/durban",
+  },
+  {
+    name: "Pretoria",
+    href: "/web-design/pretoria",
+  },
+  {
+    name: "Roodepoort",
+    href: "/web-design/roodepoort",
+  },
 ];
+
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/#services" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
+];
+
 
 export default function Navbar() {
   return (
@@ -25,7 +49,10 @@ export default function Navbar() {
       
 
         {/* Menu */}
-        <div className="hidden md:flex items-center gap-6 text-sm text-gray-300">
+        <div className="hidden md:flex flex-col gap-2">
+  
+        {/* Main Nav Items */}
+        <div className="flex items-center gap-6 text-sm text-gray-300">
           {navItems.map((item) => (
             <a
               key={item.name}
@@ -36,6 +63,21 @@ export default function Navbar() {
             </a>
           ))}
         </div>
+
+        {/* Location Items (sub-nav) */}
+        <div className="flex items-center gap-4 text-xs text-gray-400 border-t border-white/10 pt-2">
+          {locationItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className="hover:text-white transition"
+            >
+              {item.name}
+            </a>
+          ))}
+        </div>
+
+      </div>
 
         {/* CTA */}
         <a
