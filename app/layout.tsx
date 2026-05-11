@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Elif Digital",
   },
   description:
-    "Websites, business directories, and online visibility solutions for growing businesses in South Africa.",
+    "Website Design, business directories, and online visibility solutions for growing businesses in South Africa.",
 
   keywords: [
     "web development South Africa",
@@ -24,6 +24,15 @@ export const metadata: Metadata = {
     "e-commerce web design",
     "e-commerce web development",
     "drop shipping website developer South Africa",
+    "web development",
+    "web developer jobs",
+    "web developer near me",
+    "web developer positions",
+    "web site development",
+    "web developer salary",
+    "web developer johannesburg",
+    "web development companies in johannesburg",
+    "web development company",
   ],
 
   authors: [{ name: "Elif Digital" }],
@@ -40,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "Elif Digital",
      images: [
     {
-      url: "/og-image.jpg",
+      url: "/og-image.png",
       width: 1200,
       height: 630,
       alt: "Elif Digital",
@@ -50,7 +59,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Elif Digital | Web & Directory Solutions",
+    title: "Elif Digital | Web Design & Directory Solutions",
     description:
       "Professional websites and directory visibility solutions for growing businesses.",
   },

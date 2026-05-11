@@ -4,24 +4,23 @@ import { Globe, Server, Search } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Services() {
-  const services = [
-    {
-      title: "Web Development",
-      desc: "Modern websites that convert visitors into customers.",
-      icon: <Globe className="text-indigo-400" />,
-    },
-    {
-      title: "Hosting & Support",
-      desc: "We manage everything so your site runs smoothly.",
-      icon: <Server className="text-purple-400" />,
-    },
-    {
-      title: "SEO Setup",
-      desc: "We help customers find your business online.",
-      icon: <Search className="text-cyan-400" />,
-    },
-  ];
-
+ const services = [
+  {
+    title: "Web Development",
+    desc: "Modern, mobile-friendly websites designed to help small businesses build credibility, attract customers, and generate more inquiries online.",
+    icon: <Globe className="text-indigo-400" />,
+  },
+  {
+    title: "Hosting & Support",
+    desc: "Affordable hosting solutions for startups and small businesses. Many business websites with lower traffic requirements can start on reliable zero-cost hosting platforms like Vercel and other modern cloud services, helping reduce monthly costs while maintaining performance and security. Hosting plans scale based on your project size and traffic growth.",
+    icon: <Server className="text-purple-400" />,
+  },
+  {
+    title: "SEO Setup",
+    desc: "Basic SEO setup included to help your business appear on Google search results. We optimize website structure, speed, mobile responsiveness, and search visibility so customers can find your services online.",
+    icon: <Search className="text-cyan-400" />,
+  },
+];
   return (
     <section
       id="services"

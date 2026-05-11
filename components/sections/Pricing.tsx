@@ -30,7 +30,7 @@ export default function Pricing() {
   },
   {
     name: "Business",
-    price: "From R9,000",
+    price: "From R7,500",
     desc: "Ideal for growing businesses that need more functionality and visibility.",
     features: [
       "5–10 page custom website",
