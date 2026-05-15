@@ -1,8 +1,10 @@
+// @ts-ignore
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers"
 
 
 export const metadata: Metadata = {
@@ -74,9 +76,20 @@ type Props = {
   children: ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+export default async function RootLayout({ children }: Props) {
+  // Get the current URL path
+  const headersList = await headers();
+  const pathname = headersList.get("x-pathname") || "";
+  
+  // Construct the full canonical URL
+  const canonicalUrl = `https://elifdigital.co.za${pathname}`;
+
   return (
     <html lang="en">
+      <head>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="robots" content="index, follow" />
+      </head>
       <body>
         <Navbar />
         <main className="min-h-screen">{children}</main>
