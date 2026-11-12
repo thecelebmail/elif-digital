@@ -35,7 +35,7 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold mb-4">Contact</h4>
           <ul className="space-y-2 text-sm">
-            <li>Email: info@eliftech.co.za</li>
+            <li>Email: info@digital.co.za</li>
             <li>Strategy Calls Available</li>
             <li>Remote & South Africa Based</li>
           </ul>
@@ -44,7 +44,7 @@ export default function Footer() {
       <FAQ />
 
       <div className="text-center py-6 border-t border-white/10 text-xs text-gray-500">
-        © {new Date().getFullYear()} Elif Technologies (Pty) Ltd. All rights reserved.
+        © {new Date().getFullYear()} Elif Digital trading as Elif Technologies (Pty) Ltd. All rights reserved.
       </div>
     </footer>
   );

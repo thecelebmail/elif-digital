@@ -10,15 +10,15 @@ export default function Hero() {
         Professional Web Design & SEO Services
       </p>
 
-      <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
+      <p className="text-sm md:font-bold leading-tight mb-6">
         Website Design for Small Businesses That Want More Customers
-      </h1>
+      </p>
 
-      <h2 className="text-2xl md:text-3xl font-semibold text-gray-200 mb-6">
+      <p className="text-sm md:text-3xl font-semibold text-gray-200 mb-6">
         Modern Websites, SEO Optimization & Online Growth Solutions
-      </h2>
+      </p>
 
-      <p className="text-xl text-gray-300 leading-relaxed mb-8">
+      <p className="text-sm md:text-xl text-gray-300 leading-relaxed mb-8">
         Your customers are searching online every day. Without a professional
         website, your business is missing valuable traffic, leads, and sales.
         We help small businesses build fast, mobile-friendly websites that rank

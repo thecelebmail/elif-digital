@@ -8,8 +8,9 @@ export default function About() {
     About Elif Digital
   </h1>
 
-      <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-        Elif Digital is a digital infrastructure partner for modern businesses.
+      <p className="text-gray-400 mb-6 text-lg leading-relaxed">
+        Elif Digital is a digital infrastructure partner for modern businesses. 
+        We are a registered South African company, trading as Elif Technologies (Pty) Ltd., that provides web development, hosting, and ongoing support services to small and medium-sized businesses.
         We design, build, and manage scalable online systems that help companies
         establish authority, generate leads, and operate efficiently.
       </p>

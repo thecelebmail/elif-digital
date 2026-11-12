@@ -1,7 +1,5 @@
 "use client";
 
-import Image from 'next/image'
-
 const locationItems = [
   {
     name: "Cape Town",
@@ -40,12 +38,12 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
 
         {/* Logo */}
-        <Image
-          src="/logo.png"
-          width={100}
-          height={50}
-          alt="web-design"
-          />
+         <a
+          href="#home"
+          className="bg-gradient-to-r from-indigo-600 to-purple-500 px-4 py-2 rounded-lg text-m font-medium hover:opacity-90 transition"
+        >
+          Elif Digital
+        </a>
       
 
         {/* Menu */}
