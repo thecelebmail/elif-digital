@@ -1,0 +1,38 @@
+# Optional: refreshes lib/gsc-stats.json monthly and commits it.
+# Your host (e.g. Vercel) then redeploys on the new commit.
+# Needs repo secrets: GSC_CLIENT_EMAIL and GSC_PRIVATE_KEY.
+name: Update Search Console stats
+
+on:
+  schedule:
+    - cron: "0 6 3 * *" # 3rd of every month, so the previous month is complete
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run gsc
+        env:
+          GSC_CLIENT_EMAIL: ${{ secrets.GSC_CLIENT_EMAIL }}
+          GSC_PRIVATE_KEY: ${{ secrets.GSC_PRIVATE_KEY }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet lib/gsc-stats.json; then
+            echo "No changes"
+          else
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add lib/gsc-stats.json
+            git commit -m "chore: update Search Console stats"
+            git push
+          fi

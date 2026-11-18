@@ -1,50 +1,70 @@
-import { Globe, Mail, Phone, ShieldCheck } from "lucide-react";
-import FAQ from "./FAQ";
+import Link from "next/link";
+import { cities } from "@/lib/cities";
+import { CONTACT_EMAIL, LEGAL_NAME, SITE_NAME } from "@/lib/site";
+
+// Add your CIPC registration number here and it will appear in the footer.
+const REG_NUMBER = "";
+
+const companyLinks = [
+  { name: "Services", href: "/#services" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Our work", href: "/work" },
+  { name: "About", href: "/#about" },
+  { name: "Book a call", href: "/#book" },
+  { name: "Contact", href: "/#contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-white/10 backdrop-blur-xl bg-white/5 text-gray-400">
-      <div className="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-10">
-
-        {/* Company */}
+    <footer className="border-t border-white/10 mt-24">
+      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-3">
         <div>
-          <h3 className="text-white font-semibold mb-4">Elif Technologies</h3>
-          <p className="text-sm leading-relaxed">
-            Scalable digital solutions for businesses that need reliable
-            infrastructure, visibility, and long-term technical support.
+          <p className="text-lg font-semibold mb-3">{SITE_NAME}</p>
+          <p className="text-sm text-gray-400 leading-relaxed">
+            Website design, SEO setup and hosting for small and medium-sized
+            businesses in South Africa.
           </p>
         </div>
 
-        {/* Services */}
-        <div>
-          <h4 className="text-white font-semibold mb-4">Core Services</h4>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <Globe size={16} /> Web Development
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldCheck size={16} /> Hosting & Security
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail size={16} /> Ongoing Support Plans
+        <nav aria-label="Footer">
+          <p className="font-semibold mb-3">Company</p>
+          <ul className="space-y-2 text-sm text-gray-400">
+            {companyLinks.map((link) => (
+              <li key={link.name}>
+                <Link href={link.href} className="hover:text-white">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">
+                {CONTACT_EMAIL}
+              </a>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        {/* Contact */}
-        <div>
-          <h4 className="text-white font-semibold mb-4">Contact</h4>
-          <ul className="space-y-2 text-sm">
-            <li>Email: info@digital.co.za</li>
-            <li>Strategy Calls Available</li>
-            <li>Remote & South Africa Based</li>
+        <nav aria-label="Cities">
+          <p className="font-semibold mb-3">Website design by city</p>
+          <ul className="space-y-2 text-sm text-gray-400">
+            {Object.entries(cities).map(([slug, city]) => (
+              <li key={slug}>
+                <Link
+                  href={`/web-design/${slug}`}
+                  className="hover:text-white"
+                >
+                  Website design {city.name}
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </div>
-      <FAQ />
 
-      <div className="text-center py-6 border-t border-white/10 text-xs text-gray-500">
-        © {new Date().getFullYear()} Elif Digital trading as Elif Technologies (Pty) Ltd. All rights reserved.
+      <div className="border-t border-white/10 py-6 px-6 text-center text-xs text-gray-500">
+        © {new Date().getFullYear()} {SITE_NAME}. Registered South African
+        company, trading as {LEGAL_NAME}
+        {REG_NUMBER ? `. Reg. no. ${REG_NUMBER}` : ""}.
       </div>
     </footer>
   );

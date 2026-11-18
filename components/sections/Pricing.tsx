@@ -1,18 +1,7 @@
 "use client";
 
-export default function Pricing() {
-  return (
-    <section
-      id="pricing"
-      className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24"
-    >
-      <h2 className="text-4xl font-bold mb-12 text-center">
-        Pricing
-      </h2>
-
-      <div className="grid md:grid-cols-3 gap-8">
-        {[
-          {
+const plans = [
+  {
     name: "Starter",
     price: "From R3,500",
     desc: "Perfect for small businesses getting online for the first time.",
@@ -36,9 +25,9 @@ export default function Pricing() {
       "5–10 page custom website",
       "Everything in Starter plan",
       "Advanced UI/UX design",
-      "SEO optimization (on-page)",
+      "SEO optimisation (on-page)",
       "Google indexing setup",
-      "Speed & performance optimization",
+      "Speed & performance optimisation",
       "Blog or content section",
       "Booking or enquiry system",
       "2–3 rounds of revisions",
@@ -61,23 +50,44 @@ export default function Pricing() {
       "Long-term digital partnership",
     ],
   },
-        ].map((plan) => (
+];
+
+export default function Pricing() {
+  // Tells the contact form which plan was chosen so it can pre-fill the message.
+  const selectPlan = (plan: string) => {
+    window.dispatchEvent(new CustomEvent("select-plan", { detail: plan }));
+  };
+
+  return (
+    <section
+      id="pricing"
+      className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24"
+    >
+      <h2 className="text-4xl font-bold mb-12 text-center">Pricing</h2>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        {plans.map((plan) => (
           <div
             key={plan.name}
-            className="p-8 rounded-2xl bg-white/5 border border-white/10"
+            className="p-8 rounded-2xl bg-white/5 border border-white/10 flex flex-col"
           >
             <h3 className="text-xl font-semibold">{plan.name}</h3>
-            <p className="text-indigo-400 text-2xl mt-4">
-              {plan.price}
-            </p>
-            <p className="text-white text-2xl mt-4">
-                {plan.desc}
-            </p>
-           <ul className="mt-6 space-y-2 text-gray-300 text-sm">
+            <p className="text-indigo-400 text-2xl mt-4">{plan.price}</p>
+            <p className="text-gray-400 text-sm mt-3">{plan.desc}</p>
+
+            <ul className="mt-6 space-y-2 text-gray-300 text-sm flex-1">
               {plan.features.map((feature) => (
                 <li key={feature}>✓ {feature}</li>
               ))}
             </ul>
+
+            <a
+              href="#contact"
+              onClick={() => selectPlan(plan.name)}
+              className="mt-8 block text-center bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-3 rounded-xl font-medium"
+            >
+              {plan.name === "Advanced" ? "Request a quote" : "Get started"}
+            </a>
           </div>
         ))}
       </div>

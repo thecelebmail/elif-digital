@@ -1,24 +1,28 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { cities } from "@/lib/cities";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://elifdigital.co.za";
+  const now = new Date();
 
-  const staticPages = [
+  return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      url: SITE_URL,
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/work`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...Object.keys(cities).map((slug) => ({
+      url: `${SITE_URL}/web-design/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
-
-  const cityPages = Object.keys(cities).map((city) => ({
-    url: `${baseUrl}/web-design/${city}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...cityPages];
 }

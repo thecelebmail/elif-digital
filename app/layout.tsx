@@ -4,95 +4,68 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { headers } from "next/headers"
+import { CONTACT_EMAIL, LEGAL_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import Hero from "@/components/sections/Hero";
 
+const DESCRIPTION =
+  "Website design, SEO setup and hosting for South African small businesses. Fast, mobile-friendly sites that help local customers find you on Google.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elifdigital.co.za"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Elif Digital | Web Development Solutions",
+    default: "Elif Digital | Website Design, SEO & Hosting in South Africa",
     template: "%s | Elif Digital",
   },
-  description:
-    "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
-
-  keywords: [
-    "web development South Africa",
-    "business directories",
-    "website design Johannesburg",
-    "SEO setup services",
-    "small business websites",
-    "directory listings South Africa",
-    "e-commerce web design",
-    "e-commerce web development",
-    "drop shipping website developer South Africa",
-    "web development",
-    "web developer jobs",
-    "web developer near me",
-    "web developer positions",
-    "web site development",
-    "web developer salary",
-    "web developer johannesburg",
-    "web development companies in johannesburg",
-    "web development company",
-  ],
-
-  authors: [{ name: "Elif Digital" }],
-  creator: "Elif Digital",
-  publisher: "Elif Digital",
-
+  description: DESCRIPTION,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "en_ZA",
-    url: "https://elifdigital.co.za",
-    title: "Elif Digital | Web & Directory Solutions",
-    description:
-      "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
-    siteName: "Elif Digital",
-     images: [
-    {
-      url: "/og-image.png",
-      width: 1200,
-      height: 630,
-      alt: "Elif Digital",
-    },
-  ],
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Elif Digital | Website Design, SEO & Hosting",
+    description: DESCRIPTION,
+    images: [
+      { url: "/og-image.png", width: 1200, height: 630, alt: SITE_NAME },
+    ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Elif Digital | Web Design & Directory Solutions",
-    description:
-      "Professional website design, SEO optimization, and full-stack web development services tailored for businesses . We help local brands build a powerful online presence, rank higher on Google, and turn website visitors into paying customers — all at an affordable price.",
+    title: "Elif Digital | Website Design, SEO & Hosting",
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-type Props = {
-  children: ReactNode;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_NAME,
+  legalName: LEGAL_NAME,
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
+  image: `${SITE_URL}/og-image.png`,
+  description: DESCRIPTION,
+  areaServed: { "@type": "Country", name: "South Africa" },
+  serviceType: ["Website design", "Web development", "SEO setup", "Web hosting"],
 };
 
-export default async function RootLayout({ children }: Props) {
-  // Get the current URL path
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "";
-  
-  // Construct the full canonical URL
-  const canonicalUrl = `https://elifdigital.co.za${pathname}`;
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="canonical" href={canonicalUrl} />
-        <meta name="robots" content="index, follow" />
-      </head>
+    <html lang="en-ZA">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
         <main className="min-h-screen">{children}</main>
+        <Hero />
         <Footer />
       </body>
     </html>
