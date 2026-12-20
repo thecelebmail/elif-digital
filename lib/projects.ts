@@ -84,7 +84,7 @@ const baseProjects: Project[] = [
     image: "/work/koreanmotorsparesnearme.png"
   },
 
-  // Add the US sites here when you are ready to feature them, using the same shape:
+  // To add the US sites here when ready to feature them, using the same shape:
   // { slug: "roofernet", name: "Roofernet", domain: "roofernet.com", ... }
 ];
 export const projects: Project[] = baseProjects.map((p) => ({ ...p, ...gscFor(p.slug) }));

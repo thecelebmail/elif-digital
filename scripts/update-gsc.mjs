@@ -121,21 +121,41 @@ export function summarise(rows) {
 
 async function getClient() {
   let credentials;
-  if (process.env.GSC_CLIENT_EMAIL && process.env.GSC_PRIVATE_KEY) {
+
+  if (process.env.GSC_SERVICE_ACCOUNT_JSON_B64) {
+    const json = Buffer.from(
+      process.env.GSC_SERVICE_ACCOUNT_JSON_B64,
+      "base64"
+    ).toString("utf8");
+
+    credentials = JSON.parse(json);
+  } else if (
+    process.env.GSC_CLIENT_EMAIL &&
+    process.env.GSC_PRIVATE_KEY
+  ) {
     credentials = {
       client_email: process.env.GSC_CLIENT_EMAIL,
-      private_key: process.env.GSC_PRIVATE_KEY.replace(/\\n/g, "\n"),
+      private_key: process.env.GSC_PRIVATE_KEY
+        .replace(/^["']|["']$/g, "")
+        .replace(/\\n/g, "\n")
+        .replace(/\r\n/g, "\n"),
     };
   } else {
     try {
-      credentials = JSON.parse(await readFile(KEY_FILE, "utf8"));
+      credentials = JSON.parse(
+        await readFile(KEY_FILE, "utf8")
+      );
     } catch {
       throw new Error(
-        `Could not read ${KEY_FILE}. Save your service account key there, or set GSC_CLIENT_EMAIL and GSC_PRIVATE_KEY.`
+        `Could not read ${KEY_FILE}. Configure GSC_SERVICE_ACCOUNT_JSON_B64 or provide the local key file.`
       );
     }
   }
-  return new GoogleAuth({ credentials, scopes: [SCOPE] }).getClient();
+
+  return new GoogleAuth({
+    credentials,
+    scopes: [SCOPE],
+  }).getClient();
 }
 
 async function fetchRows(client, siteUrl) {
