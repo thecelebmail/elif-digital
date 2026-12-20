@@ -119,38 +119,77 @@ export function summarise(rows) {
   };
 }
 
+
 async function getClient() {
   let credentials;
+  let source = "local key file";
 
-  if (process.env.GSC_SERVICE_ACCOUNT_JSON_B64) {
+  if (process.env.GSC_SERVICE_ACCOUNT_JSON_B64?.trim()) {
+    source = "Base64 GitHub secret";
+
     const json = Buffer.from(
-      process.env.GSC_SERVICE_ACCOUNT_JSON_B64,
+      process.env.GSC_SERVICE_ACCOUNT_JSON_B64.trim(),
       "base64"
     ).toString("utf8");
 
-    credentials = JSON.parse(json);
+    try {
+      credentials = JSON.parse(json);
+    } catch {
+      throw new Error(
+        "GSC_SERVICE_ACCOUNT_JSON_B64 does not decode to valid JSON."
+      );
+    }
   } else if (
     process.env.GSC_CLIENT_EMAIL &&
     process.env.GSC_PRIVATE_KEY
   ) {
+    source = "individual GitHub secrets";
+
     credentials = {
       client_email: process.env.GSC_CLIENT_EMAIL,
-      private_key: process.env.GSC_PRIVATE_KEY
-        .replace(/^["']|["']$/g, "")
-        .replace(/\\n/g, "\n")
-        .replace(/\r\n/g, "\n"),
+      private_key: process.env.GSC_PRIVATE_KEY,
     };
   } else {
     try {
-      credentials = JSON.parse(
-        await readFile(KEY_FILE, "utf8")
-      );
+      credentials = JSON.parse(await readFile(KEY_FILE, "utf8"));
     } catch {
-      throw new Error(
-        `Could not read ${KEY_FILE}. Configure GSC_SERVICE_ACCOUNT_JSON_B64 or provide the local key file.`
-      );
+      throw new Error(`Could not read ${KEY_FILE}.`);
     }
   }
+
+  if (!credentials.client_email || !credentials.private_key) {
+    throw new Error(
+      `Invalid credentials from ${source}: missing client_email or private_key.`
+    );
+  }
+
+  // Normalise private-key formatting.
+  credentials.private_key = credentials.private_key
+    .replace(/^["']|["']$/g, "")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n")
+    .trim();
+
+  if (
+    !credentials.private_key.includes("-----BEGIN PRIVATE KEY-----") ||
+    !credentials.private_key.includes("-----END PRIVATE KEY-----")
+  ) {
+    throw new Error(
+      `Invalid private key from ${source}: expected a PKCS8 PEM private key.`
+    );
+  }
+
+  // Validate the key before GoogleAuth attempts to use it.
+  try {
+    const { createPrivateKey } = await import("node:crypto");
+    createPrivateKey(credentials.private_key);
+  } catch {
+    throw new Error(
+      `The private key from ${source} is not a valid PEM/PKCS8 key. Check the original service-account JSON.`
+    );
+  }
+
+  console.log(`GSC authentication credentials loaded from: ${source}`);
 
   return new GoogleAuth({
     credentials,
