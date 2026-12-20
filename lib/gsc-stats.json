@@ -1,23 +1,18 @@
 {
   "printshopnearme": {
-    "updatedAt": "2026-11-17T10:50:17.868Z",
+    "updatedAt": "2026-12-20T10:34:17.348Z",
     "range": {
       "from": "2026-03-08",
-      "to": "2026-11-15"
+      "to": "2026-12-18"
     },
-    "totalClicks": 8265,
-    "totalImpressions": 876014,
+    "totalClicks": 8740,
+    "totalImpressions": 926606,
     "lastFullMonth": {
-      "key": "2026-10",
-      "label": "Oct 2026",
-      "clicks": 1297
+      "key": "2026-11",
+      "label": "Nov 2026",
+      "clicks": 857
     },
     "trend": [
-      {
-        "key": "2026-04",
-        "month": "Apr",
-        "clicks": 716
-      },
       {
         "key": "2026-05",
         "month": "May",
@@ -47,21 +42,26 @@
         "key": "2026-10",
         "month": "Oct",
         "clicks": 1297
+      },
+      {
+        "key": "2026-11",
+        "month": "Nov",
+        "clicks": 857
       }
     ]
   },
   "koreanmotorsparesnearme": {
-    "updatedAt": "2026-11-17T10:50:18.264Z",
+    "updatedAt": "2026-12-20T10:34:17.596Z",
     "range": {
       "from": "2026-05-14",
-      "to": "2026-11-15"
+      "to": "2026-12-18"
     },
-    "totalClicks": 699,
-    "totalImpressions": 90668,
+    "totalClicks": 1203,
+    "totalImpressions": 180663,
     "lastFullMonth": {
-      "key": "2026-10",
-      "label": "Oct 2026",
-      "clicks": 340
+      "key": "2026-11",
+      "label": "Nov 2026",
+      "clicks": 322
     },
     "trend": [
       {
@@ -88,6 +88,11 @@
         "key": "2026-10",
         "month": "Oct",
         "clicks": 340
+      },
+      {
+        "key": "2026-11",
+        "month": "Nov",
+        "clicks": 322
       }
     ]
   }
